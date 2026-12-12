@@ -8,7 +8,7 @@
 <title>MSP Workshop (ToT 1) · Registration desk — MSP Nepal</title>
 <!-- Registration desk for the MSP workshop (ToT 1, Nagarkot, 9-11 Dec 2026).
      Moved 12 Dec 2026 (owner decision) from the MHPSS Nepal hub to MSP's own space: data in the Firebase
-     project msp-nepal, sign-in by an email link (Firebase Authentication). Who may read is set in the
+     project msp-nepal, sign-in by an email link or Google (Firebase Authentication). Who may read is set in the
      Firestore rules (mspDesk): Adib, Bibeka Thapa, Laxman Nath and Sumesh Bhattarai. Data, scoring and
      exports are unchanged from the hub page (hub msp-tot.html, 9 Dec 2026). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,8 +194,9 @@ function finish(email,msg,done){msg.textContent="Signing in…";
   auth.signInWithEmailLink(email,location.href).then(function(){put("");clean();pending=false;done&&done();})
   .catch(function(e){msg.textContent="This sign-in link has expired or was already used. Ask for a new link below.";clean();pending=false;});}
 window.AccessAPI={signInPanel:function(el,done){
-  el.innerHTML='<form class="tools" id="siF" style="margin:6px 0 0"><input class="search" id="siE" type="email" autocomplete="email" required placeholder="Your email"><button class="btn" id="siB" type="submit"></button></form><p class="note" id="siM" aria-live="polite"></p>';
+  el.innerHTML='<form class="tools" id="siF" style="margin:6px 0 0"><input class="search" id="siE" type="email" autocomplete="email" required placeholder="Your email"><button class="btn" id="siB" type="submit"></button></form><p class="note" id="siM" aria-live="polite"></p><p class="note" style="margin:10px 0 4px">or</p><button class="chip" id="siG" type="button">Sign in with Google</button>';
   var f=el.querySelector("#siF"),e=el.querySelector("#siE"),b=el.querySelector("#siB"),m=el.querySelector("#siM");
+  el.querySelector("#siG").onclick=function(){m.textContent="";auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){done&&done();}).catch(function(x){if(x&&x.code!=="auth/popup-closed-by-user")m.textContent="Google sign-in did not finish. Try again, or use the email link.";});};
   e.value=get();b.textContent=pending?"Finish signing in":"Send sign-in link";
   if(pending){m.textContent=get()?"":"Type the email the link was sent to.";if(get())finish(get(),m,done);}
   f.addEventListener("submit",function(ev){ev.preventDefault();var v=e.value.trim().toLowerCase();if(!v)return;
