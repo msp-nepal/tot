@@ -11,14 +11,11 @@
      project msp-nepal, sign-in by an email link or Google (Firebase Authentication). Who may read is set in the
      Firestore rules (mspDesk): Adib, Bibeka Thapa, Laxman Nath and Sumesh Bhattarai. Data, scoring and
      exports are unchanged from the hub page (hub msp-tot.html, 9 Dec 2026). -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--deep:#0A242D;--teal:#41B7B2;--paper:#F3F7F8;--ink:#22303C;--muted:#5B6B75;--line:#D9E3E6;--ok:#2E7D32;--no:#B9C4C8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Mukta,system-ui,-apple-system,'Segoe UI',sans-serif}
-.dw{padding:22px clamp(14px,3.2vw,40px) 64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Aptos","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.dw{max-width:1200px;margin:0 auto;padding:26px clamp(16px,3vw,40px) 56px}
 .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--deep);border-radius:999px;padding:3px 12px;margin:0 0 10px}
 h1{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 6px;color:var(--deep);font-weight:800}
 .lead{margin:0 0 6px;color:#33464a}.meta{margin:0 0 16px;color:var(--muted);font-size:14px}
@@ -110,9 +107,10 @@ body .dw .sc td.r{font-weight:600}
 body .dw .up{background:#DFF1E1;border-radius:99px;padding:1px 8px}body .dw .dn{background:#F9E1DF;border-radius:99px;padding:1px 8px}
 @media(max-width:700px){body .dw .kpi .n{font-size:28px!important}body .dw .card{padding:14px 14px}body .dw tbody tr:nth-child(even) td,body .dw tbody tr:hover td{background:none}body .dw .kpi .n{font-size:28px}}
 </style>
-<script src="https://msp-nepal.github.io/shell/menu.js" defer></script>
+<link rel="stylesheet" href="https://msp-nepal.github.io/shell/shell.css">
 </head>
-<body>
+<body class="msp">
+<script src="https://msp-nepal.github.io/shell/menu.js"></script>
 <main class="dw" id="dashboard-main">
   <span class="eyebrow">MSP Workshop (ToT 1) · 9–11 December 2026</span>
   <h1>Registration desk</h1>
